@@ -9,10 +9,15 @@ app.use(cors());
 // MongoDB Atlas connection
 const MONGO_URI = process.env.MONGO_URI || "mongodb://localhost:27017/elearn";
 mongoose.connect(MONGO_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true
+  useNewUrlParser: true,
+  useUnifiedTopology: true
 }).then(() => console.log("✅ Connected to MongoDB"))
-  .catch(err => console.error("❌ MongoDB error:", err));
+  .catch(err => console.error("❌ MongoDB error:", err));
+
+// A simple route for the root URL
+app.get("/", (req, res) => {
+  res.send("Welcome to the E-Learning Backend API!");
+});
 
 // Routes
 const courseRoutes = require("./routes/courseRoutes");
